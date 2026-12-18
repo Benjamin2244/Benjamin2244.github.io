@@ -186,6 +186,22 @@ function check(name, ok, detail = '') {
   });
   check('every page has the tab icon', noIcon.length === 0, noIcon.join(', '));
 
+  // ---- link previews match the page --------------------------------------
+  // The card a pasted link shows must say what the page itself says, point
+  // at the page's own address, and use an image that exists.
+  const SITE = 'https://benjamin2244.github.io/';
+  const meta = (html, attr, key) =>
+    (html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`)) || [])[1];
+  const offCard = PAGES.filter(f => {
+    const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const image = meta(html, 'property', 'og:image') || '';
+    return meta(html, 'property', 'og:title') !== html.match(/<title>([^<]*)<\/title>/)[1]
+      || meta(html, 'property', 'og:description') !== meta(html, 'name', 'description')
+      || meta(html, 'property', 'og:url') !== (f === 'index.html' ? SITE : SITE + f)
+      || !image.startsWith(SITE) || !fs.existsSync(path.join(ROOT, image.slice(SITE.length)));
+  });
+  check('every link preview matches its page', offCard.length === 0, offCard.join(', '));
+
   // ---- phone width: nothing scrolls sideways -----------------------------
   const mobile = await browser.newPage({ viewport: { width: 375, height: 812 } });
   const wide = [];
