@@ -59,8 +59,7 @@
      ------------------------------------------------------------------------ */
 
   /* Last path segment. Paths stay relative and flat, so the filename alone
-     identifies a page — and this keeps working under the GitHub Pages
-     /laptop-api-demo/ prefix, where a leading-slash path would not. */
+     identifies a page, wherever the site is served from. */
   function fileOf(pathname) {
     var segment = pathname.split("/").pop();
     return segment === "" ? HOME : segment;

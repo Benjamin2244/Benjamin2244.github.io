@@ -26,15 +26,16 @@ assets/
   js/api-status.js         laptop API status widget
   js/analytics.js          Google Analytics tag
   docs/                    project documents offered for reading and download
-  img/, video/             images and video used on project pages
+  img/, video/             project images and video, the tab icon, and the
+                           link-preview image (social-card.png)
 tests/verify.js            site-wide checks (see Tests)
 package.json               test dependencies only; the site has no build step
 CLAUDE.md                  conventions for commits and PRs
 ```
 
-All pages sit flat in the repo root and every path is **relative**. This site
-deploys as a GitHub Pages project site under `/laptop-api-demo/`, where
-root-relative paths (`/assets/…`) would 404.
+All pages sit flat in the repo root and every path is **relative**, so the
+site works wherever it is served from: at <https://benjamin2244.github.io/>,
+under a sub-path, or from a local server.
 
 ## Navigation
 
